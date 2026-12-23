@@ -230,10 +230,18 @@
     text-decoration:none;transition:border-color .15s,background .15s;
   }
   .channel:active{background:var(--sky-2)}
+  .channel.kakao{background:#FEE500;border-color:#FEE500;color:#191919}
+  .channel.naver{background:#03C75A;border-color:#03C75A;color:#fff}
+  .channel.daangn{background:#FF6F0F;border-color:#FF6F0F;color:#fff}
+  .channel.kakao:active{background:#f2d900;border-color:#f2d900}
+  .channel.naver:active{background:#02b552;border-color:#02b552}
+  .channel.daangn:active{background:#ee660c;border-color:#ee660c}
   .channel-ico{
     width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--sky);
     display:grid;place-items:center;color:var(--navy-2);
   }
+  .channel.kakao .channel-ico{background:rgba(25,25,25,.10);color:#191919}
+  .channel.naver .channel-ico,.channel.daangn .channel-ico{background:rgba(255,255,255,.22);color:#fff}
   .channel-ico svg{width:19px;height:19px}
   .channel-name{display:inline-flex;align-items:center;gap:3px}
   .channel-name svg{display:none}
@@ -246,8 +254,12 @@
     display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:18px;padding-top:13px;
     border-top:1px solid var(--line);font-size:13.5px;font-weight:700;
   }
-  .footer-channels a{display:inline-flex;align-items:center;gap:3px;padding:3px 0;color:var(--navy);text-decoration:none}
+  .footer-channels a{display:inline-flex;align-items:center;gap:5px;padding:3px 0;color:var(--navy);text-decoration:none}
   .footer-channels a svg{width:11px;height:11px;flex:0 0 11px;color:var(--blue)}
+  .fc-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;display:inline-block}
+  .fc-dot.kakao{background:#FEE500}
+  .fc-dot.naver{background:#03C75A}
+  .fc-dot.daangn{background:#FF6F0F}
   .footer-channels .fc-sep{display:none}
 
   /* ---------- 고정 하단 상담 바 ---------- */
@@ -257,16 +269,18 @@
     background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);
     box-shadow:0 -6px 24px rgba(13,36,71,.10);
   }
-  .cta-inner{max-width:732px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:10px}
+  .cta-inner{max-width:732px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .cta-btn{
-    display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;
-    border-radius:14px;font-size:17px;font-weight:800;text-decoration:none;letter-spacing:-.01em;
+    display:flex;align-items:center;justify-content:center;gap:5px;min-height:56px;padding:0 4px;
+    border-radius:13px;font-size:15.5px;font-weight:800;text-decoration:none;letter-spacing:-.02em;white-space:nowrap;
   }
-  .cta-btn svg{width:20px;height:20px;flex:0 0 20px}
+  .cta-btn svg{width:18px;height:18px;flex:0 0 18px}
   .cta-call{background:var(--navy);color:#fff}
   .cta-call:active{background:var(--navy-3)}
   .cta-sms{background:var(--sky);color:var(--navy);border:1.5px solid #bcd6ea}
   .cta-sms:active{background:#d3e6f3}
+  .cta-kakao{background:#FEE500;color:#191919;border:1.5px solid #FEE500}
+  .cta-kakao:active{background:#f0d800}
 
   @media(max-width:380px){
     .hero h1{font-size:29px}
@@ -275,6 +289,12 @@
     .hero{padding-left:18px;padding-right:18px}
     .channel{font-size:12.5px}
     .footer-channels{gap:6px 12px}
+    .cta-btn{font-size:14.5px;gap:4px}
+    .cta-btn svg{width:17px;height:17px;flex-basis:17px}
+  }
+  @media(max-width:340px){
+    .cta-btn{font-size:13.5px;gap:3px}
+    .cta-btn svg{width:16px;height:16px;flex-basis:16px}
   }
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -317,6 +337,8 @@
     .ha-call:hover{background:#eef6fb}
     .ha-sms{background:rgba(255,255,255,.10);color:#fff;border:1.5px solid rgba(255,255,255,.42)}
     .ha-sms:hover{background:rgba(255,255,255,.18)}
+    .ha-kakao{background:#FEE500;color:#191919;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+    .ha-kakao:hover{background:#f2d900}
 
     .wrap{max-width:1184px;padding:0 32px}
     section{padding:64px 0 0}
@@ -352,9 +374,14 @@
       font-size:14.5px;letter-spacing:-.01em;text-align:left;
     }
     .channel:hover{border-color:#bfd3e4;background:var(--sky-2)}
+    .channel.kakao:hover{border-color:#f2d900;background:#f2d900}
+    .channel.naver:hover{border-color:#02b552;background:#02b552}
+    .channel.daangn:hover{border-color:#ee660c;background:#ee660c}
     .channel-ico{width:28px;height:28px;flex-basis:28px;border-radius:8px}
     .channel-ico svg{width:16px;height:16px}
     .channel-name svg{display:block;width:11px;height:11px;flex:0 0 11px;color:var(--blue)}
+    .channel.kakao .channel-name svg{color:#191919}
+    .channel.naver .channel-name svg,.channel.daangn .channel-name svg{color:#fff}
 
     .footer-channels{
       max-width:1120px;margin:22px auto 0;padding-top:16px;gap:0 16px;
@@ -490,6 +517,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
           문자 상담
         </a>
+        <a class="ha-btn ha-kakao" href="https://pf.kakao.com/_hSIkX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.3c-5.3 0-9.5 3.3-9.5 7.4 0 2.5 1.5 4.7 3.8 6.1l-.9 3.2c-.1.4.3.7.7.5l3.9-2.3c.6.1 1.3.2 2 .2 5.2 0 9.5-3.4 9.5-7.7 0-4.1-4.2-7.4-9.5-7.4Z"/></svg>
+          카톡 상담
+        </a>
       </div>
      </div>
 
@@ -612,16 +642,16 @@
     <nav class="channels" aria-label="채널 바로가기">
       <p class="channels-label">채널 바로가기</p>
       <div class="channels-list">
-        <a class="channel" href="https://pf.kakao.com/_hSIkX" target="_blank" rel="noopener">
-          <span class="channel-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
+        <a class="channel kakao" href="https://pf.kakao.com/_hSIkX" target="_blank" rel="noopener">
+          <span class="channel-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.3c-5.3 0-9.5 3.3-9.5 7.4 0 2.5 1.5 4.7 3.8 6.1l-.9 3.2c-.1.4.3.7.7.5l3.9-2.3c.6.1 1.3.2 2 .2 5.2 0 9.5-3.4 9.5-7.7 0-4.1-4.2-7.4-9.5-7.4Z"/></svg></span>
           <span class="channel-name">카카오톡 상담<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
-        <a class="channel" href="https://blog.naver.com/fbtmddbs16" target="_blank" rel="noopener">
-          <span class="channel-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+        <a class="channel naver" href="https://blog.naver.com/fbtmddbs16" target="_blank" rel="noopener">
+          <span class="channel-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h4.5l5 8.2V4H19v16h-4.5l-5-8.2V20H5V4Z"/></svg></span>
           <span class="channel-name">네이버 블로그<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
-        <a class="channel" href="https://www.daangn.com/kr/local-profile/20356308/" target="_blank" rel="noopener">
-          <span class="channel-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 5.5 4h13l2 5.5"/><path d="M4.5 9.5V20h15V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
+        <a class="channel daangn" href="https://www.daangn.com/kr/local-profile/20356308/" target="_blank" rel="noopener">
+          <span class="channel-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M4.6 19.2c1.5-4.8 3.3-7.6 5.4-9.6 1.4-1.3 2.9-2.5 4.8-2.7 1.8-.2 3.1 1.4 2.8 3.1-.2 1.7-1.3 3.2-2.9 4.2-2 1.2-4.7 2.7-10.3 5-.5.2-.9-.3-.8-.8Z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M15.9 6.9c.3-1.8 1.5-3.2 3.3-4.1M17.8 8.7c1.5-.2 2.8-.9 3.8-2"/></svg></span>
           <span class="channel-name">당근 비즈프로필<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
       </div>
@@ -642,11 +672,11 @@
       </div>
     </div>
     <div class="footer-channels">
-      <a href="https://pf.kakao.com/_hSIkX" target="_blank" rel="noopener">카카오톡 상담<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a href="https://pf.kakao.com/_hSIkX" target="_blank" rel="noopener"><span class="fc-dot kakao" aria-hidden="true"></span>카카오톡 상담<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       <span class="fc-sep" aria-hidden="true"></span>
-      <a href="https://blog.naver.com/fbtmddbs16" target="_blank" rel="noopener">네이버 블로그<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a href="https://blog.naver.com/fbtmddbs16" target="_blank" rel="noopener"><span class="fc-dot naver" aria-hidden="true"></span>네이버 블로그<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       <span class="fc-sep" aria-hidden="true"></span>
-      <a href="https://www.daangn.com/kr/local-profile/20356308/" target="_blank" rel="noopener">당근 비즈프로필<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a href="https://www.daangn.com/kr/local-profile/20356308/" target="_blank" rel="noopener"><span class="fc-dot daangn" aria-hidden="true"></span>당근 비즈프로필<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
   </footer>
 
@@ -659,6 +689,9 @@
     <a class="cta-btn cta-sms" id="ctaSms" href="sms:01034023363">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
       문자 상담
+    </a>
+    <a class="cta-btn cta-kakao" id="ctaKakao" href="https://pf.kakao.com/_hSIkX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.3c-5.3 0-9.5 3.3-9.5 7.4 0 2.5 1.5 4.7 3.8 6.1l-.9 3.2c-.1.4.3.7.7.5l3.9-2.3c.6.1 1.3.2 2 .2 5.2 0 9.5-3.4 9.5-7.7 0-4.1-4.2-7.4-9.5-7.4Z"/></svg>
+      카톡 상담
     </a>
   </div>
 </nav>
@@ -693,8 +726,8 @@
                        (현재: 부산 전지역 · 경남 협의 /
                         언제든 전화·문자 상담 · 현장 견적)
    8. 채널 바로가기   : 카카오톡·네이버 블로그·당근 비즈프로필 링크는
-                       HTML 안의 pf.kakao.com / blog.naver.com / daangn.com 주소 6곳을
-                       함께 바꾸세요. (문의 안내 아래 3개 + 푸터 3개)
+                       HTML 안의 pf.kakao.com / blog.naver.com / daangn.com 주소 8곳을
+                       함께 바꾸세요. (히어로 1개 + 문의 안내 아래 3개 + 푸터 3개 + 하단 고정 바 1개)
    ===================================================================== */
 const SITE_CONFIG = {
   brandName: "바른집 설비",
