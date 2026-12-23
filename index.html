@@ -219,10 +219,36 @@
   .inquiry .meta dt{flex:0 0 84px;font-weight:800;color:var(--navy)}
   .inquiry .meta dd{margin:0;color:var(--ink)}
 
+  /* ---------- 채널 바로가기 ---------- */
+  .channels{margin-top:14px}
+  .channels-label{margin:0 0 8px;padding:0 2px;font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.04em}
+  .channels-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .channel{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+    min-height:80px;padding:11px 4px;border:1px solid var(--line);border-radius:14px;background:#fff;
+    color:var(--navy);font-weight:800;font-size:13px;letter-spacing:-.02em;line-height:1.25;text-align:center;
+    text-decoration:none;transition:border-color .15s,background .15s;
+  }
+  .channel:active{background:var(--sky-2)}
+  .channel-ico{
+    width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--sky);
+    display:grid;place-items:center;color:var(--navy-2);
+  }
+  .channel-ico svg{width:19px;height:19px}
+  .channel-name{display:inline-flex;align-items:center;gap:3px}
+  .channel-name svg{display:none}
+
   footer{padding:34px 24px 30px;margin-top:36px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
   footer .f-brand{font-weight:800;color:var(--navy);font-size:16px;margin-bottom:6px}
   footer p{margin:3px 0}
   footer .f-note{display:none}
+  .footer-channels{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:18px;padding-top:13px;
+    border-top:1px solid var(--line);font-size:13.5px;font-weight:700;
+  }
+  .footer-channels a{display:inline-flex;align-items:center;gap:3px;padding:3px 0;color:var(--navy);text-decoration:none}
+  .footer-channels a svg{width:11px;height:11px;flex:0 0 11px;color:var(--blue)}
+  .footer-channels .fc-sep{display:none}
 
   /* ---------- 고정 하단 상담 바 ---------- */
   .cta-bar{
@@ -247,6 +273,8 @@
     .stat b{font-size:18px}
     section{padding-left:18px;padding-right:18px}
     .hero{padding-left:18px;padding-right:18px}
+    .channel{font-size:12.5px}
+    .footer-channels{gap:6px 12px}
   }
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -315,6 +343,27 @@
     .f-prefix{display:none}
     footer .f-note{display:block;font-size:13.5px;color:#a9c2da;margin-top:6px}
     #footerPhone{display:inline-block;color:#fff;font-size:26px;font-weight:800;letter-spacing:.01em;line-height:1.25}
+
+    .channels{display:flex;align-items:center;gap:18px;margin-top:22px}
+    .channels-label{flex:0 0 auto;margin:0;padding:0}
+    .channels-list{display:flex;flex-wrap:wrap;gap:10px}
+    .channel{
+      flex-direction:row;gap:8px;min-height:48px;padding:0 18px 0 10px;border-radius:999px;
+      font-size:14.5px;letter-spacing:-.01em;text-align:left;
+    }
+    .channel:hover{border-color:#bfd3e4;background:var(--sky-2)}
+    .channel-ico{width:28px;height:28px;flex-basis:28px;border-radius:8px}
+    .channel-ico svg{width:16px;height:16px}
+    .channel-name svg{display:block;width:11px;height:11px;flex:0 0 11px;color:var(--blue)}
+
+    .footer-channels{
+      max-width:1120px;margin:22px auto 0;padding-top:16px;gap:0 16px;
+      border-top:1px solid rgba(255,255,255,.16);font-size:14px;
+    }
+    .footer-channels a{color:#d6e6f5;transition:color .15s}
+    .footer-channels a:hover{color:#fff}
+    .footer-channels a svg{color:#7cc4ec}
+    .footer-channels .fc-sep{display:inline-block;width:1px;height:11px;flex:0 0 1px;background:rgba(255,255,255,.22)}
 
     .cta-bar{display:none}
   }
@@ -394,6 +443,7 @@
     .inquiry li{font-size:16.5px}
     .inquiry .meta{font-size:16.5px;padding-left:44px}
     .inquiry .meta dt{flex-basis:92px}
+    .channel{font-size:15px}
 
     footer{margin-top:84px;padding:44px 32px}
   }
@@ -558,6 +608,24 @@
         <div><dt>견적 안내</dt><dd>현장 확인 후 작업 범위·자재·난이도에 따라 맞춤 견적 안내</dd></div>
       </dl>
     </div>
+    <!-- 온라인 채널 바로가기 (공식 주소) -->
+    <nav class="channels" aria-label="채널 바로가기">
+      <p class="channels-label">채널 바로가기</p>
+      <div class="channels-list">
+        <a class="channel" href="https://pf.kakao.com/_hSIkX" target="_blank" rel="noopener">
+          <span class="channel-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
+          <span class="channel-name">카카오톡 상담<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="channel" href="https://blog.naver.com/fbtmddbs16" target="_blank" rel="noopener">
+          <span class="channel-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+          <span class="channel-name">네이버 블로그<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="channel" href="https://www.daangn.com/kr/local-profile/20356308/" target="_blank" rel="noopener">
+          <span class="channel-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 5.5 4h13l2 5.5"/><path d="M4.5 9.5V20h15V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
+          <span class="channel-name">당근 비즈프로필<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </div>
+    </nav>
   </section>
 </div>
 
@@ -572,6 +640,13 @@
         <p class="f-phone"><span class="f-prefix">바른집 설비 · </span><span id="footerPhone">010-3402-3363</span></p>
         <p class="f-note">前) 현대건설 하자보수팀 30년 근무</p>
       </div>
+    </div>
+    <div class="footer-channels">
+      <a href="https://pf.kakao.com/_hSIkX" target="_blank" rel="noopener">카카오톡 상담<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <span class="fc-sep" aria-hidden="true"></span>
+      <a href="https://blog.naver.com/fbtmddbs16" target="_blank" rel="noopener">네이버 블로그<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <span class="fc-sep" aria-hidden="true"></span>
+      <a href="https://www.daangn.com/kr/local-profile/20356308/" target="_blank" rel="noopener">당근 비즈프로필<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
   </footer>
 
@@ -617,6 +692,9 @@
    7. 지역·상담 시간 : location, hours 값을 바꾸세요.
                        (현재: 부산 전지역 · 경남 협의 /
                         언제든 전화·문자 상담 · 현장 견적)
+   8. 채널 바로가기   : 카카오톡·네이버 블로그·당근 비즈프로필 링크는
+                       HTML 안의 pf.kakao.com / blog.naver.com / daangn.com 주소 6곳을
+                       함께 바꾸세요. (문의 안내 아래 3개 + 푸터 3개)
    ===================================================================== */
 const SITE_CONFIG = {
   brandName: "바른집 설비",
