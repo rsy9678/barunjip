@@ -92,7 +92,6 @@
     display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;
     background:var(--sky-2);border:1px solid #c9dbea;color:var(--navy);font-weight:700;font-size:14.5px;
   }
-  .core-chips span.more{background:var(--navy);border-color:var(--navy);color:#fff}
   .hero-core a{
     display:inline-flex;align-items:center;gap:6px;margin-top:16px;min-height:46px;padding:0 18px;
     border-radius:12px;background:var(--navy);color:#fff;font-weight:800;font-size:15.5px;text-decoration:none;
@@ -133,16 +132,15 @@
   .card p{margin:0;color:var(--muted);font-size:14.5px}
   .service-more{
     display:flex;align-items:center;gap:14px;margin-top:12px;padding:18px;
-    border:1px solid #bfd3e4;border-radius:var(--radius);
-    background:linear-gradient(135deg,#f4f9fd,#e9f3fb);
+    border:1px solid var(--line);border-radius:var(--radius);background:#fff;
   }
   .service-more .icon{
-    width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:var(--navy);
-    display:grid;place-items:center;color:#fff;
+    width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:var(--sky);
+    display:grid;place-items:center;color:var(--navy-2);
   }
   .service-more .icon svg{width:28px;height:28px}
   .service-more h3{margin:0 0 3px;font-size:17px;color:var(--navy);letter-spacing:-.02em}
-  .service-more p{margin:0;color:#33465a;font-size:14.5px}
+  .service-more p{margin:0;color:var(--muted);font-size:14.5px}
   .service-extra{
     display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:10px 0 0;padding:11px 16px;
     border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px;color:#33465a;
@@ -803,7 +801,7 @@ function esc(s) {
   // 히어로 시공 항목 칩
   document.getElementById("heroChips").innerHTML = c.services.map(function (s) {
     return "<span>" + esc(s.title) + "</span>";
-  }).join("") + (c.serviceMore ? '<span class="more">' + esc(c.serviceMore.title) + "</span>" : "");
+  }).join("") + (c.serviceMore ? "<span>" + esc(c.serviceMore.title) + "</span>" : "");
 
   // 신뢰 포인트
   document.getElementById("trustList").innerHTML = c.trustPoints.map(function (t) {
